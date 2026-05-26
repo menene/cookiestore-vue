@@ -1,25 +1,25 @@
-# Rama 01-intro - Estado local con Vue
+# Rama 02-router - Vue Router y prop drilling
 
-Esta rama construye la primera version de CookieStore con Vue 3.
+Esta rama agrega `vue-router` para convertir la tienda en una aplicacion de multiples paginas.
 
 ## Objetivo
 
-Entender el flujo basico de datos en Vue:
+Ver el problema que aparece cuando el estado sigue viviendo en `App.vue`, pero varias paginas necesitan leerlo o modificarlo.
 
-- `App.vue` mantiene el estado del carrito con `ref`.
-- `CookieCard.vue` recibe una galleta por `props`.
-- `CookieCard.vue` emite un evento `agregar`.
-- `Cart.vue` recibe el carrito por `props` y calcula el total.
+- `App.vue` conserva el carrito.
+- `Navbar.vue` recibe `cartCount`.
+- `Catalogo.vue` recibe `carrito` y `agregarAlCarrito`.
+- `DetalleCookie.vue` recibe `agregarAlCarrito`.
 
-Todavia no hay rutas, contexto ni persistencia. Todo vive cerca de la raiz para que el flujo sea visible.
+Esta rama deja el prop drilling visible a proposito. La siguiente rama lo resuelve con `provide` / `inject`.
 
 ## Conceptos
 
-- `ref` para estado reactivo.
-- `props` para pasar datos hacia abajo.
-- `emit` para comunicar eventos hacia arriba.
-- Renderizado de listas con `v-for`.
-- Clases dinamicas con `:class`.
+- `createRouter` y `createWebHistory`.
+- `RouterLink` y `RouterView`.
+- Rutas dinamicas con `/galleta/:id`.
+- Navegacion programatica con `useRouter`.
+- Lectura de parametros con `useRoute`.
 
 ## Ejecutar
 

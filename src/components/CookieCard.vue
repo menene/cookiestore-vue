@@ -1,5 +1,6 @@
 <script setup>
 import { Plus } from "lucide-vue-next"
+import { useRouter } from "vue-router"
 import Card from "@/components/ui/Card.vue"
 import CardContent from "@/components/ui/CardContent.vue"
 import CardFooter from "@/components/ui/CardFooter.vue"
@@ -10,6 +11,7 @@ defineProps({
 })
 
 const emit = defineEmits(["agregar"])
+const router = useRouter()
 
 const etiquetaEstilos = {
   Clasica: "border-stone-200 bg-stone-50 text-stone-600",
@@ -21,7 +23,7 @@ const etiquetaEstilos = {
 
 <template>
   <Card class="group flex flex-col hover:-translate-y-1 hover:shadow-md transition-all duration-200">
-    <CardContent class="flex-1 p-5">
+    <CardContent class="flex-1 p-5 cursor-pointer" @click="router.push(`/galleta/${cookie.id}`)">
       <div
         class="w-16 h-16 rounded-2xl bg-[#FFF1D3] border border-[#FFB090]/40 flex items-center justify-center text-4xl mb-4 group-hover:scale-105 transition-transform duration-200"
       >
@@ -51,7 +53,7 @@ const etiquetaEstilos = {
         Q{{ cookie.precio.toFixed(2) }}
       </span>
 
-      <Button size="sm" @click="emit('agregar', cookie)">
+      <Button size="sm" @click.stop="emit('agregar', cookie)">
         <Plus class="h-3.5 w-3.5" />
         Agregar
       </Button>
