@@ -103,7 +103,7 @@ const onSubmit = handleSubmit(() => {
             </div>
 
             <div class="grid grid-cols-1 gap-4">
-              <Field name="nombre" v-slot="{ field, errorMessage }">
+              <Field v-slot="{ field, errorMessage }" name="nombre">
                 <div>
                   <label class="block text-xs font-medium text-foreground mb-1.5">
                     Nombre completo
@@ -119,7 +119,7 @@ const onSubmit = handleSubmit(() => {
                 </div>
               </Field>
 
-              <Field name="direccion" v-slot="{ field, errorMessage }">
+              <Field v-slot="{ field, errorMessage }" name="direccion">
                 <div>
                   <label class="block text-xs font-medium text-foreground mb-1.5">
                     Direccion
@@ -136,7 +136,7 @@ const onSubmit = handleSubmit(() => {
               </Field>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Field name="ciudad" v-slot="{ field, errorMessage }">
+                <Field v-slot="{ field, errorMessage }" name="ciudad">
                   <div>
                     <label class="block text-xs font-medium text-foreground mb-1.5">
                       Ciudad
@@ -152,7 +152,7 @@ const onSubmit = handleSubmit(() => {
                   </div>
                 </Field>
 
-                <Field name="telefono" v-slot="{ field, errorMessage }">
+                <Field v-slot="{ field, errorMessage }" name="telefono">
                   <div>
                     <label class="block text-xs font-medium text-foreground mb-1.5">
                       Telefono
@@ -181,7 +181,7 @@ const onSubmit = handleSubmit(() => {
             </div>
 
             <div class="grid grid-cols-1 gap-4">
-              <Field name="nombreTarjeta" v-slot="{ field, errorMessage }">
+              <Field v-slot="{ field, errorMessage }" name="nombreTarjeta">
                 <div>
                   <label class="block text-xs font-medium text-foreground mb-1.5">
                     Nombre en la tarjeta
@@ -197,7 +197,7 @@ const onSubmit = handleSubmit(() => {
                 </div>
               </Field>
 
-              <Field name="numeroTarjeta" v-slot="{ field, errorMessage }">
+              <Field v-slot="{ field, errorMessage }" name="numeroTarjeta">
                 <div>
                   <label class="block text-xs font-medium text-foreground mb-1.5">
                     Numero de tarjeta
@@ -215,7 +215,7 @@ const onSubmit = handleSubmit(() => {
               </Field>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Field name="vencimiento" v-slot="{ field, errorMessage }">
+                <Field v-slot="{ field, errorMessage }" name="vencimiento">
                   <div>
                     <label class="block text-xs font-medium text-foreground mb-1.5">
                       Vencimiento
@@ -232,7 +232,7 @@ const onSubmit = handleSubmit(() => {
                   </div>
                 </Field>
 
-                <Field name="cvv" v-slot="{ field, errorMessage }">
+                <Field v-slot="{ field, errorMessage }" name="cvv">
                   <div>
                     <label class="block text-xs font-medium text-foreground mb-1.5">
                       CVV

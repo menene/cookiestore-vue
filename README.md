@@ -1,26 +1,33 @@
-# Rama 06-forms - Checkout y validacion
+# Rama 07-testing - Linting, tests y Storybook
 
-Esta rama agrega el flujo de checkout con un formulario validado por VeeValidate y Zod.
+Esta rama agrega herramientas de calidad para mantener la aplicacion confiable.
 
-## Objetivo
+## Herramientas
 
-Mostrar como manejar formularios grandes en Vue sin convertir cada input en estado manual disperso.
+- ESLint v9 con configuracion flat y reglas para Vue.
+- Prettier para formato consistente.
+- Vitest para pruebas unitarias.
+- Vue Testing Library para pruebas de componentes.
+- Storybook para documentar estados visuales.
 
-## Conceptos
+## Cambios importantes
 
-- `useForm` para coordinar el formulario.
-- `Field` para conectar inputs a VeeValidate.
-- `zod` para reglas declarativas.
-- `toTypedSchema` para conectar Zod con VeeValidate.
-- Mensajes de error por campo.
-- Pantalla de confirmacion y limpieza del carrito.
+- `src/reducers/cartReducer.js` extrae el reducer para testearlo sin montar Vue.
+- `src/tests/cartReducer.test.js` cubre acciones del carrito.
+- `src/tests/useDebounce.test.js` usa fake timers para probar el composable.
+- `src/tests/CookieCard.test.js` prueba render e interacciones.
+- `src/tests/Navbar.test.js` prueba enlaces y badge del carrito.
+- `src/stories/*` documenta botones, tarjetas y estados del navbar.
 
-## Cambios
+## Scripts
 
-- Nueva ruta `/checkout`.
-- `CartPage.vue` enlaza al checkout.
-- `CheckoutPage.vue` valida informacion de envio y pago.
-- Al confirmar, se ejecuta `vaciarCarrito()`.
+```bash
+npm run test
+npm run test:run
+npm run lint
+npm run format
+npm run storybook
+```
 
 ## Entorno
 
