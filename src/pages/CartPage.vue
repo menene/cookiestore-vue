@@ -121,5 +121,9 @@ const total = computed(() =>
         </span>
       </div>
     </div>
+
+    <Button as="RouterLink" to="/checkout" size="lg" class="w-full">
+      Ir al checkout - Q{{ total.toFixed(2) }}
+    </Button>
   </div>
 </template>

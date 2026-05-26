@@ -1,24 +1,26 @@
-# Rama 05-reducers - Estado complejo con acciones
+# Rama 06-forms - Checkout y validacion
 
-Esta rama reemplaza el carrito como array simple por un estado centralizado con acciones explicitas.
+Esta rama agrega el flujo de checkout con un formulario validado por VeeValidate y Zod.
 
 ## Objetivo
 
-Cuando el carrito empieza a manejar cantidades, eliminacion, vaciado y favoritos, actualizar arrays en componentes deja de escalar. Esta rama concentra la logica en un reducer.
-
-El estado ahora contiene:
-
-- `carrito`: items con `cantidad`.
-- `favoritos`: IDs de galletas favoritas.
+Mostrar como manejar formularios grandes en Vue sin convertir cada input en estado manual disperso.
 
 ## Conceptos
 
-- Reducer como funcion pura: `state + action -> nextState`.
-- Acciones: `ADD_COOKIE`, `REMOVE_COOKIE`, `UPDATE_QUANTITY`, `CLEAR_CART`, `TOGGLE_FAVORITE`.
-- API semantica sobre `dispatch`: `agregarAlCarrito`, `actualizarCantidad`, `vaciarCarrito`, etc.
-- Persistencia del estado completo en `localStorage`.
-- Pagina dedicada `/cart`.
-- Filtro de favoritas en el catalogo.
+- `useForm` para coordinar el formulario.
+- `Field` para conectar inputs a VeeValidate.
+- `zod` para reglas declarativas.
+- `toTypedSchema` para conectar Zod con VeeValidate.
+- Mensajes de error por campo.
+- Pantalla de confirmacion y limpieza del carrito.
+
+## Cambios
+
+- Nueva ruta `/checkout`.
+- `CartPage.vue` enlaza al checkout.
+- `CheckoutPage.vue` valida informacion de envio y pago.
+- Al confirmar, se ejecuta `vaciarCarrito()`.
 
 ## Entorno
 
