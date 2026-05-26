@@ -1,0 +1,60 @@
+<script setup>
+import { Plus } from "lucide-vue-next"
+import Card from "@/components/ui/Card.vue"
+import CardContent from "@/components/ui/CardContent.vue"
+import CardFooter from "@/components/ui/CardFooter.vue"
+import Button from "@/components/ui/Button.vue"
+
+defineProps({
+  cookie: { type: Object, required: true },
+})
+
+const emit = defineEmits(["agregar"])
+
+const etiquetaEstilos = {
+  Clasica: "border-stone-200 bg-stone-50 text-stone-600",
+  Especial: "border-amber-200 bg-amber-50 text-amber-700",
+  Indulgente: "border-red-200 bg-red-50 text-red-700",
+  Fresca: "border-emerald-200 bg-emerald-50 text-emerald-700",
+}
+</script>
+
+<template>
+  <Card class="group flex flex-col hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+    <CardContent class="flex-1 p-5">
+      <div
+        class="w-16 h-16 rounded-2xl bg-[#FFF1D3] border border-[#FFB090]/40 flex items-center justify-center text-4xl mb-4 group-hover:scale-105 transition-transform duration-200"
+      >
+        {{ cookie.emoji }}
+      </div>
+
+      <h3 class="font-display text-base font-semibold text-foreground leading-tight mb-1">
+        {{ cookie.nombre }}
+      </h3>
+
+      <p class="text-xs text-muted-foreground leading-relaxed mb-3">
+        {{ cookie.descripcion }}
+      </p>
+
+      <span
+        :class="[
+          'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium',
+          etiquetaEstilos[cookie.etiqueta] ?? 'border-gray-200 bg-gray-50 text-gray-600',
+        ]"
+      >
+        {{ cookie.etiqueta }}
+      </span>
+    </CardContent>
+
+    <CardFooter class="p-5 pt-0 flex items-center justify-between">
+      <span class="font-sans text-lg font-bold text-primary tabular-nums">
+        Q{{ cookie.precio.toFixed(2) }}
+      </span>
+
+      <Button size="sm" @click="emit('agregar', cookie)">
+        <Plus class="h-3.5 w-3.5" />
+        Agregar
+      </Button>
+    </CardFooter>
+  </Card>
+</template>
