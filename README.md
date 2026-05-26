@@ -1,25 +1,24 @@
-# Rama 02-router - Vue Router y prop drilling
+# Rama 03-context - Estado global con provide/inject
 
-Esta rama agrega `vue-router` para convertir la tienda en una aplicacion de multiples paginas.
+Esta rama resuelve el prop drilling de `02-router` moviendo el carrito a un provider nativo de Vue.
 
 ## Objetivo
 
-Ver el problema que aparece cuando el estado sigue viviendo en `App.vue`, pero varias paginas necesitan leerlo o modificarlo.
+Usar `provide` / `inject` para que cualquier componente dentro de la app pueda leer o modificar el carrito sin recibir props intermedias.
 
-- `App.vue` conserva el carrito.
-- `Navbar.vue` recibe `cartCount`.
-- `Catalogo.vue` recibe `carrito` y `agregarAlCarrito`.
-- `DetalleCookie.vue` recibe `agregarAlCarrito`.
+- `App.vue` llama `provideCart()`.
+- `CartContext.js` mantiene `carrito` y `agregarAlCarrito`.
+- `Navbar.vue`, `Cart.vue`, `CookieCard.vue` y `DetalleCookie.vue` usan `useCart()`.
+- Las rutas ya no reciben props del carrito.
 
-Esta rama deja el prop drilling visible a proposito. La siguiente rama lo resuelve con `provide` / `inject`.
+Esto es el equivalente Vue de centralizar estado con Context API en React.
 
 ## Conceptos
 
-- `createRouter` y `createWebHistory`.
-- `RouterLink` y `RouterView`.
-- Rutas dinamicas con `/galleta/:id`.
-- Navegacion programatica con `useRouter`.
-- Lectura de parametros con `useRoute`.
+- `provide` para exponer dependencias desde un ancestro.
+- `inject` para consumirlas en componentes descendientes.
+- Composables como API publica del estado global.
+- Eliminacion de props que solo atraviesan componentes.
 
 ## Ejecutar
 

@@ -1,13 +1,12 @@
 <script setup>
 import { computed } from "vue"
 import { ShoppingBag } from "lucide-vue-next"
+import { useCart } from "@/context/CartContext"
 
-const props = defineProps({
-  items: { type: Array, required: true },
-})
+const { carrito } = useCart()
 
 const total = computed(() =>
-  props.items.reduce((suma, item) => suma + item.precio, 0)
+  carrito.value.reduce((suma, item) => suma + item.precio, 0)
 )
 </script>
 
@@ -20,14 +19,14 @@ const total = computed(() =>
           <h2 class="font-display text-sm font-semibold text-foreground">Tu Carrito</h2>
         </div>
         <span
-          v-if="items.length > 0"
+          v-if="carrito.length > 0"
           class="bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded-full tabular-nums"
         >
-          {{ items.length }}
+          {{ carrito.length }}
         </span>
       </div>
 
-      <div v-if="items.length === 0" class="flex flex-col items-center justify-center py-12 px-5 text-center">
+      <div v-if="carrito.length === 0" class="flex flex-col items-center justify-center py-12 px-5 text-center">
         <div class="text-5xl mb-3 opacity-40">🛒</div>
         <p class="text-sm font-medium text-foreground mb-1">El carrito esta vacio</p>
         <p class="text-xs text-muted-foreground">Agrega algunas galletas para comenzar</p>
@@ -36,7 +35,7 @@ const total = computed(() =>
       <template v-else>
         <ul class="divide-y divide-border max-h-72 overflow-y-auto">
           <li
-            v-for="(item, index) in items"
+            v-for="(item, index) in carrito"
             :key="`${item.id}-${index}`"
             class="flex items-center gap-3 px-5 py-3"
           >

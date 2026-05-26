@@ -4,13 +4,11 @@ import { useRoute, useRouter } from "vue-router"
 import { ArrowLeft, ShoppingCart } from "lucide-vue-next"
 import { cookies } from "@/data/cookies"
 import Button from "@/components/ui/Button.vue"
-
-const props = defineProps({
-  agregarAlCarrito: { type: Function, required: true },
-})
+import { useCart } from "@/context/CartContext"
 
 const route = useRoute()
 const router = useRouter()
+const { agregarAlCarrito } = useCart()
 
 const cookie = computed(() =>
   cookies.find((item) => item.id === Number.parseInt(route.params.id, 10))
@@ -24,7 +22,7 @@ const etiquetaEstilos = {
 }
 
 function handleAgregar() {
-  props.agregarAlCarrito(cookie.value)
+  agregarAlCarrito(cookie.value)
   router.push("/")
 }
 </script>

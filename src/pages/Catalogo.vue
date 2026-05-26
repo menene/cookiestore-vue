@@ -2,11 +2,6 @@
 import { cookies } from "@/data/cookies"
 import CookieCard from "@/components/CookieCard.vue"
 import Cart from "@/components/Cart.vue"
-
-defineProps({
-  carrito: { type: Array, required: true },
-  agregarAlCarrito: { type: Function, required: true },
-})
 </script>
 
 <template>
@@ -33,11 +28,10 @@ defineProps({
           v-for="cookie in cookies"
           :key="cookie.id"
           :cookie="cookie"
-          @agregar="agregarAlCarrito"
         />
       </div>
     </section>
 
-    <Cart :items="carrito" />
+    <Cart />
   </main>
 </template>

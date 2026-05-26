@@ -1,7 +1,9 @@
 <script setup>
-defineProps({
-  cartCount: { type: Number, required: true },
-})
+import { computed } from "vue"
+import { useCart } from "@/context/CartContext"
+
+const { carrito } = useCart()
+const cartCount = computed(() => carrito.value.length)
 </script>
 
 <template>

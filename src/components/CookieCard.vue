@@ -5,13 +5,14 @@ import Card from "@/components/ui/Card.vue"
 import CardContent from "@/components/ui/CardContent.vue"
 import CardFooter from "@/components/ui/CardFooter.vue"
 import Button from "@/components/ui/Button.vue"
+import { useCart } from "@/context/CartContext"
 
 defineProps({
   cookie: { type: Object, required: true },
 })
 
-const emit = defineEmits(["agregar"])
 const router = useRouter()
+const { agregarAlCarrito } = useCart()
 
 const etiquetaEstilos = {
   Clasica: "border-stone-200 bg-stone-50 text-stone-600",
@@ -53,7 +54,7 @@ const etiquetaEstilos = {
         Q{{ cookie.precio.toFixed(2) }}
       </span>
 
-      <Button size="sm" @click.stop="emit('agregar', cookie)">
+      <Button size="sm" @click.stop="agregarAlCarrito(cookie)">
         <Plus class="h-3.5 w-3.5" />
         Agregar
       </Button>
