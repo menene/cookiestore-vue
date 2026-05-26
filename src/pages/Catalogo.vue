@@ -1,13 +1,15 @@
 <script setup>
 import { computed, nextTick, ref, watch } from "vue"
-import { AlertCircle, Search } from "lucide-vue-next"
+import { AlertCircle, Heart, Search } from "lucide-vue-next"
 import { useDebounce } from "@/composables/useDebounce"
 import { useFetchCookies } from "@/composables/useFetchCookies"
+import { useCart } from "@/context/CartContext"
 import CookieCard from "@/components/CookieCard.vue"
-import Cart from "@/components/Cart.vue"
 
 const { cookies, loading, error } = useFetchCookies()
+const { favoritos } = useCart()
 const busqueda = ref("")
+const soloFavoritas = ref(false)
 const busquedaDebounced = useDebounce(busqueda, 300)
 const inputRef = ref(null)
 
@@ -19,9 +21,13 @@ watch(loading, async (isLoading) => {
 })
 
 const cookiesFiltradas = computed(() =>
-  cookies.value.filter((cookie) =>
-    cookie.nombre.toLowerCase().includes(busquedaDebounced.value.toLowerCase())
-  )
+  cookies.value
+    .filter((cookie) =>
+      cookie.nombre.toLowerCase().includes(busquedaDebounced.value.toLowerCase())
+    )
+    .filter((cookie) =>
+      soloFavoritas.value ? favoritos.value.includes(cookie.id) : true
+    )
 )
 </script>
 
@@ -38,12 +44,28 @@ const cookiesFiltradas = computed(() =>
     </div>
   </div>
 
-  <main class="max-w-7xl mx-auto px-6 py-10 flex flex-col lg:flex-row items-start gap-8">
+  <main class="max-w-7xl mx-auto px-6 py-10">
     <section class="flex-1 min-w-0 w-full">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <h2 class="font-display text-2xl font-semibold text-foreground shrink-0">
-          Nuestras Galletas
-        </h2>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <h2 class="font-display text-2xl font-semibold text-foreground shrink-0">
+            Nuestras Galletas
+          </h2>
+
+          <button
+            v-if="favoritos.length > 0"
+            :class="[
+              'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-colors w-fit',
+              soloFavoritas
+                ? 'bg-primary text-primary-foreground border-primary'
+                : 'bg-background text-muted-foreground border-border hover:border-primary hover:text-primary',
+            ]"
+            @click="soloFavoritas = !soloFavoritas"
+          >
+            <Heart :class="['h-3 w-3', soloFavoritas ? 'fill-current' : '']" />
+            Favoritas ({{ favoritos.length }})
+          </button>
+        </div>
 
         <div class="relative w-full sm:w-64">
           <Search class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
@@ -80,14 +102,20 @@ const cookiesFiltradas = computed(() =>
       </div>
 
       <div v-else-if="cookiesFiltradas.length === 0" class="flex flex-col items-center justify-center py-16 text-center">
-        <span class="text-5xl mb-3 opacity-40">🔍</span>
+        <span class="text-5xl mb-3 opacity-40">{{ soloFavoritas ? "💔" : "🔍" }}</span>
         <p class="text-sm font-medium text-foreground mb-1">
-          Sin resultados para "{{ busqueda }}"
+          {{ soloFavoritas ? "No tienes favoritas aun" : `Sin resultados para "${busqueda}"` }}
         </p>
-        <p class="text-xs text-muted-foreground">Intenta con otro nombre</p>
+        <p class="text-xs text-muted-foreground">
+          {{
+            soloFavoritas
+              ? "Marca galletas con el corazon para verlas aqui"
+              : "Intenta con otro nombre"
+          }}
+        </p>
       </div>
 
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5">
         <CookieCard
           v-for="cookie in cookiesFiltradas"
           :key="cookie.id"
@@ -95,7 +123,5 @@ const cookiesFiltradas = computed(() =>
         />
       </div>
     </section>
-
-    <Cart />
   </main>
 </template>

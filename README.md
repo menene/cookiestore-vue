@@ -1,25 +1,24 @@
-# Rama 04-hooks - Composables, lifecycle y datos
+# Rama 05-reducers - Estado complejo con acciones
 
-Esta rama mueve la carga de datos y la logica reusable a composables de Vue.
+Esta rama reemplaza el carrito como array simple por un estado centralizado con acciones explicitas.
 
 ## Objetivo
 
-Mostrar como Vue separa efectos, estado reusable y ciclo de vida con composables:
+Cuando el carrito empieza a manejar cantidades, eliminacion, vaciado y favoritos, actualizar arrays en componentes deja de escalar. Esta rama concentra la logica en un reducer.
 
-- `useFetchCookies()` carga el catalogo al montar.
-- `useDebounce()` retrasa el filtro del buscador.
-- `useLocalStorage()` persiste el carrito.
-- `template refs` permiten enfocar el input cuando termina la carga.
+El estado ahora contiene:
 
-El catalogo ya no viene de un array local: se obtiene desde una URL configurada con `VITE_API_URL`.
+- `carrito`: items con `cantidad`.
+- `favoritos`: IDs de galletas favoritas.
 
 ## Conceptos
 
-- `onMounted` para efectos al montar.
-- `watch` para reaccionar a cambios.
-- `ref` para nodos del DOM.
-- Composables como unidades reutilizables.
-- Estado persistente en `localStorage`.
+- Reducer como funcion pura: `state + action -> nextState`.
+- Acciones: `ADD_COOKIE`, `REMOVE_COOKIE`, `UPDATE_QUANTITY`, `CLEAR_CART`, `TOGGLE_FAVORITE`.
+- API semantica sobre `dispatch`: `agregarAlCarrito`, `actualizarCantidad`, `vaciarCarrito`, etc.
+- Persistencia del estado completo en `localStorage`.
+- Pagina dedicada `/cart`.
+- Filtro de favoritas en el catalogo.
 
 ## Entorno
 

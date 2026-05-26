@@ -1,5 +1,6 @@
 <script setup>
-import { Plus } from "lucide-vue-next"
+import { computed } from "vue"
+import { Heart, Plus } from "lucide-vue-next"
 import { useRouter } from "vue-router"
 import Card from "@/components/ui/Card.vue"
 import CardContent from "@/components/ui/CardContent.vue"
@@ -7,12 +8,13 @@ import CardFooter from "@/components/ui/CardFooter.vue"
 import Button from "@/components/ui/Button.vue"
 import { useCart } from "@/context/CartContext"
 
-defineProps({
+const props = defineProps({
   cookie: { type: Object, required: true },
 })
 
 const router = useRouter()
-const { agregarAlCarrito } = useCart()
+const { agregarAlCarrito, toggleFavorito, esFavorito } = useCart()
+const favorito = computed(() => esFavorito(props.cookie.id))
 
 const etiquetaEstilos = {
   Clasica: "border-stone-200 bg-stone-50 text-stone-600",
@@ -25,10 +27,25 @@ const etiquetaEstilos = {
 <template>
   <Card class="group flex flex-col hover:-translate-y-1 hover:shadow-md transition-all duration-200">
     <CardContent class="flex-1 p-5 cursor-pointer" @click="router.push(`/galleta/${cookie.id}`)">
-      <div
-        class="w-16 h-16 rounded-2xl bg-[#FFF1D3] border border-[#FFB090]/40 flex items-center justify-center text-4xl mb-4 group-hover:scale-105 transition-transform duration-200"
-      >
-        {{ cookie.emoji }}
+      <div class="relative mb-4">
+        <div
+          class="w-16 h-16 rounded-2xl bg-[#FFF1D3] border border-[#FFB090]/40 flex items-center justify-center text-4xl group-hover:scale-105 transition-transform duration-200"
+        >
+          {{ cookie.emoji }}
+        </div>
+
+        <button
+          :aria-label="favorito ? 'Quitar de favoritas' : 'Agregar a favoritas'"
+          :class="[
+            'absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full flex items-center justify-center border transition-all duration-200',
+            favorito
+              ? 'bg-primary border-primary text-primary-foreground scale-110'
+              : 'bg-white border-border text-muted-foreground hover:border-primary hover:text-primary',
+          ]"
+          @click.stop="toggleFavorito(cookie.id)"
+        >
+          <Heart :class="['h-3.5 w-3.5', favorito ? 'fill-current' : '']" />
+        </button>
       </div>
 
       <h3 class="font-display text-base font-semibold text-foreground leading-tight mb-1">

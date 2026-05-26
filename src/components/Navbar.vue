@@ -1,9 +1,12 @@
 <script setup>
 import { computed } from "vue"
+import { ShoppingBag } from "lucide-vue-next"
 import { useCart } from "@/context/CartContext"
 
 const { carrito } = useCart()
-const cartCount = computed(() => carrito.value.length)
+const totalItems = computed(() =>
+  carrito.value.reduce((sum, item) => sum + item.cantidad, 0)
+)
 </script>
 
 <template>
@@ -14,13 +17,21 @@ const cartCount = computed(() => carrito.value.length)
         <span class="font-display text-lg font-semibold tracking-tight">CookieStore</span>
       </RouterLink>
 
-      <span class="text-sm text-background/60">
-        {{
-          cartCount === 0
-            ? "Carrito vacio"
-            : `${cartCount} ${cartCount === 1 ? "galleta" : "galletas"} en el carrito`
-        }}
-      </span>
+      <RouterLink
+        to="/cart"
+        class="relative flex items-center gap-2 text-sm text-background/70 hover:text-background transition-colors"
+      >
+        <div class="relative">
+          <ShoppingBag class="h-5 w-5" />
+          <span
+            v-if="totalItems > 0"
+            class="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center tabular-nums leading-none"
+          >
+            {{ totalItems > 9 ? "9+" : totalItems }}
+          </span>
+        </div>
+        <span class="hidden sm:inline">Carrito</span>
+      </RouterLink>
     </div>
   </header>
 </template>
