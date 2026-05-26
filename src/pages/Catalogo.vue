@@ -1,7 +1,28 @@
 <script setup>
-import { cookies } from "@/data/cookies"
+import { computed, nextTick, ref, watch } from "vue"
+import { AlertCircle, Search } from "lucide-vue-next"
+import { useDebounce } from "@/composables/useDebounce"
+import { useFetchCookies } from "@/composables/useFetchCookies"
 import CookieCard from "@/components/CookieCard.vue"
 import Cart from "@/components/Cart.vue"
+
+const { cookies, loading, error } = useFetchCookies()
+const busqueda = ref("")
+const busquedaDebounced = useDebounce(busqueda, 300)
+const inputRef = ref(null)
+
+watch(loading, async (isLoading) => {
+  if (!isLoading) {
+    await nextTick()
+    inputRef.value?.focus()
+  }
+})
+
+const cookiesFiltradas = computed(() =>
+  cookies.value.filter((cookie) =>
+    cookie.nombre.toLowerCase().includes(busquedaDebounced.value.toLowerCase())
+  )
+)
 </script>
 
 <template>
@@ -19,13 +40,56 @@ import Cart from "@/components/Cart.vue"
 
   <main class="max-w-7xl mx-auto px-6 py-10 flex flex-col lg:flex-row items-start gap-8">
     <section class="flex-1 min-w-0 w-full">
-      <h2 class="font-display text-2xl font-semibold text-foreground mb-6">
-        Nuestras Galletas
-      </h2>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <h2 class="font-display text-2xl font-semibold text-foreground shrink-0">
+          Nuestras Galletas
+        </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div class="relative w-full sm:w-64">
+          <Search class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+          <input
+            ref="inputRef"
+            v-model="busqueda"
+            type="text"
+            placeholder="Buscar galletas..."
+            class="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow"
+          />
+        </div>
+      </div>
+
+      <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div
+          v-for="index in 8"
+          :key="index"
+          class="rounded-xl border bg-card p-5 animate-pulse"
+        >
+          <div class="w-16 h-16 rounded-2xl bg-muted mb-4" />
+          <div class="h-4 bg-muted rounded w-3/4 mb-2" />
+          <div class="h-3 bg-muted rounded w-full mb-1" />
+          <div class="h-3 bg-muted rounded w-2/3 mb-4" />
+          <div class="h-5 bg-muted rounded w-16" />
+        </div>
+      </div>
+
+      <div
+        v-else-if="error"
+        class="flex items-center gap-3 p-4 rounded-xl border border-destructive/30 bg-destructive/5 text-destructive"
+      >
+        <AlertCircle class="h-5 w-5 shrink-0" />
+        <p class="text-sm font-medium">{{ error }}</p>
+      </div>
+
+      <div v-else-if="cookiesFiltradas.length === 0" class="flex flex-col items-center justify-center py-16 text-center">
+        <span class="text-5xl mb-3 opacity-40">🔍</span>
+        <p class="text-sm font-medium text-foreground mb-1">
+          Sin resultados para "{{ busqueda }}"
+        </p>
+        <p class="text-xs text-muted-foreground">Intenta con otro nombre</p>
+      </div>
+
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         <CookieCard
-          v-for="cookie in cookies"
+          v-for="cookie in cookiesFiltradas"
           :key="cookie.id"
           :cookie="cookie"
         />

@@ -1,9 +1,10 @@
-import { inject, provide, ref } from "vue"
+import { inject, provide } from "vue"
+import { useLocalStorage } from "@/composables/useLocalStorage"
 
 export const CartKey = Symbol("CartContext")
 
 export function provideCart() {
-  const carrito = ref([])
+  const carrito = useLocalStorage("cookiestore-carrito", [])
 
   function agregarAlCarrito(cookie) {
     carrito.value = [...carrito.value, cookie]

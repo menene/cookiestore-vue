@@ -2,16 +2,17 @@
 import { computed } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { ArrowLeft, ShoppingCart } from "lucide-vue-next"
-import { cookies } from "@/data/cookies"
+import { useFetchCookies } from "@/composables/useFetchCookies"
 import Button from "@/components/ui/Button.vue"
 import { useCart } from "@/context/CartContext"
 
 const route = useRoute()
 const router = useRouter()
 const { agregarAlCarrito } = useCart()
+const { cookies, loading } = useFetchCookies()
 
 const cookie = computed(() =>
-  cookies.find((item) => item.id === Number.parseInt(route.params.id, 10))
+  cookies.value.find((item) => item.id === Number.parseInt(route.params.id, 10))
 )
 
 const etiquetaEstilos = {
@@ -28,8 +29,19 @@ function handleAgregar() {
 </script>
 
 <template>
+  <div v-if="loading" class="max-w-7xl mx-auto px-6 py-10">
+    <div class="max-w-xl animate-pulse space-y-4">
+      <div class="h-4 bg-muted rounded w-32" />
+      <div class="w-28 h-28 rounded-3xl bg-muted" />
+      <div class="h-3 bg-muted rounded w-20" />
+      <div class="h-8 bg-muted rounded w-64" />
+      <div class="h-3 bg-muted rounded w-full" />
+      <div class="h-3 bg-muted rounded w-5/6" />
+    </div>
+  </div>
+
   <div
-    v-if="!cookie"
+    v-else-if="!cookie"
     class="max-w-7xl mx-auto px-6 py-24 flex flex-col items-center justify-center text-center"
   >
     <span class="text-6xl mb-4">🤔</span>
