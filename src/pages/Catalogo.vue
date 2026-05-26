@@ -12,6 +12,7 @@ const busqueda = ref("")
 const soloFavoritas = ref(false)
 const busquedaDebounced = useDebounce(busqueda, 300)
 const inputRef = ref(null)
+const favoritosSet = computed(() => new Set(favoritos.value))
 
 watch(loading, async (isLoading) => {
   if (!isLoading) {
@@ -26,7 +27,7 @@ const cookiesFiltradas = computed(() =>
       cookie.nombre.toLowerCase().includes(busquedaDebounced.value.toLowerCase())
     )
     .filter((cookie) =>
-      soloFavoritas.value ? favoritos.value.includes(cookie.id) : true
+      soloFavoritas.value ? favoritosSet.value.has(cookie.id) : true
     )
 )
 </script>
@@ -119,6 +120,7 @@ const cookiesFiltradas = computed(() =>
         <CookieCard
           v-for="cookie in cookiesFiltradas"
           :key="cookie.id"
+          v-memo="[cookie.id, favoritosSet.has(cookie.id)]"
           :cookie="cookie"
         />
       </div>

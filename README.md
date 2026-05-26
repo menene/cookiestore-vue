@@ -1,32 +1,30 @@
-# Rama 07-testing - Linting, tests y Storybook
+# Rama 08-performance - Optimizacion en Vue
 
-Esta rama agrega herramientas de calidad para mantener la aplicacion confiable.
+Esta rama agrega optimizaciones especificas de Vue sin cambiar la experiencia del usuario.
 
-## Herramientas
+## Objetivo
 
-- ESLint v9 con configuracion flat y reglas para Vue.
-- Prettier para formato consistente.
-- Vitest para pruebas unitarias.
-- Vue Testing Library para pruebas de componentes.
-- Storybook para documentar estados visuales.
+Mostrar que la optimizacion debe atacar trabajo real:
 
-## Cambios importantes
+- no cargar todas las paginas en el bundle inicial;
+- no repetir fetches del catalogo;
+- no recalcular favoritos con busquedas lineales;
+- no re-renderizar tarjetas que no cambiaron.
 
-- `src/reducers/cartReducer.js` extrae el reducer para testearlo sin montar Vue.
-- `src/tests/cartReducer.test.js` cubre acciones del carrito.
-- `src/tests/useDebounce.test.js` usa fake timers para probar el composable.
-- `src/tests/CookieCard.test.js` prueba render e interacciones.
-- `src/tests/Navbar.test.js` prueba enlaces y badge del carrito.
-- `src/stories/*` documenta botones, tarjetas y estados del navbar.
+## Cambios
 
-## Scripts
+- Las rutas usan imports dinamicos: `component: () => import(...)`.
+- `App.vue` usa `Suspense` con un fallback de ruta.
+- `useFetchCookies()` cachea el resultado y comparte la peticion pendiente.
+- `Catalogo.vue` usa un `Set` computado para favoritos.
+- Las tarjetas del catalogo usan `v-memo`.
+
+## Verificar
 
 ```bash
-npm run test
 npm run test:run
 npm run lint
-npm run format
-npm run storybook
+npm run build
 ```
 
 ## Entorno
